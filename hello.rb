@@ -1,0 +1,12 @@
+memory = Array.new(4096, 0)
+display = [Array.new(64, 0), Array.new(32, 0)]
+# program counter
+pc = nil
+# index register
+i = Array.new(16, 0)
+address_stack = []
+# 11111111
+delay_timer = 255
+sound_timer = 255
+
+registers_variables = Array.new(16) { Array.new(8, 0)}
