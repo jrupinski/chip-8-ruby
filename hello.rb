@@ -9,4 +9,5 @@ address_stack = []
 delay_timer = 255
 sound_timer = 255
 
-registers_variables = Array.new(16) { Array.new(8, 0)}
+registers_variables = Hash.new { |hash, key| hash["V#{key.to_s(16).upcase}"] = Array.new(8, 0) }
+
