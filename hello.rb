@@ -33,3 +33,16 @@ font = [
   0xF0, 0x80, 0xF0, 0x80, 0x80  # F
 ]
 
+require 'ruby2d'
+set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
+
+tick = 0
+update do
+  if tick % 60 == 0
+    set background: 'random'
+  end
+
+  tick += 1
+end
+show
+
