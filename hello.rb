@@ -36,6 +36,32 @@ font = [
 require 'ruby2d'
 set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
 
+# INSTRUCTIONS
+#
+# DXYN
+def display
+end
+
+# 1NNN
+def jump
+end
+
+# 6XNN
+def set_register_vx
+end
+
+# 7XNN
+def add_value_to_register_vx
+end
+
+# ANNN
+def set_index_register_i
+end
+
+# 00E0
+def clear_screen
+end
+
 tick = 0
 update do
   if tick % 60 == 0
