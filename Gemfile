@@ -4,4 +4,5 @@ source "https://rubygems.org"
 
 # gem "rails"
 
-gem "ruby2d", "~> 0.12.1"
+
+gem "ruby2d", "= 1.0.0"
