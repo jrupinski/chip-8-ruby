@@ -1,9 +1,12 @@
 require 'ruby2d'
+BYTE = 8
+BIT = 2
+INSTRUCTION_SIZE = 2 * BYTE
 
 memory = Array.new(4096, 0)
 display = [Array.new(64, 0), Array.new(32, 0)]
 # program counter
-pc = nil
+program_counter = nil
 # index register
 i = Array.new(16, 0)
 address_stack = Array.new(16) { Array.new(2, 0) }
@@ -81,6 +84,13 @@ def clear_screen
 end
 
 
+def fetch_instruction_from_memory
+  cur_instruction = memory[program_counter..program_counter + INSTRUCTION_SIZE]
+  program_counter += INSTRUCTION_SIZE
+  return cur_instruction.flatten
+end
+
+
 # CONFIG
 set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
 beep = Audio.new('beep.mp3')
@@ -88,9 +98,9 @@ beep = Audio.new('beep.mp3')
 # MAIN
 tick = 0
 update do
-  # fetch_instruction_from_memory()
-  # decode_the_instruction()
-  # execute_the_instruction()
+  cur_instruction = fetch_instruction_from_memory
+  decoded_instruction = decode_the_instruction(cur_instruction)
+  execute_the_instruction(decoded_instruction)
 
   beep.play() if sound_timer > 0
 
