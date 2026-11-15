@@ -81,15 +81,16 @@ def clear_screen
 end
 
 
-# MAIN
+# CONFIG
 set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
 beep = Audio.new('beep.mp3')
 
+# MAIN
 tick = 0
 update do
-  if tick % 60 == 0
-    set background: 'random'
-  end
+  # fetch_instruction_from_memory()
+  # decode_the_instruction()
+  # execute_the_instruction()
 
   beep.play() if sound_timer > 0
 
