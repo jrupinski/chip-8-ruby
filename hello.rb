@@ -1,3 +1,5 @@
+require 'ruby2d'
+
 memory = Array.new(4096, 0)
 display = [Array.new(64, 0), Array.new(32, 0)]
 # program counter
@@ -12,7 +14,6 @@ sound_timer = 255
 
 registers_variables = Hash.new { |hash, key| hash["V#{key.to_s(16).upcase}"] = Array.new(8, 0) }
 interpreter = memory[("000".to_i(16))..("1FF".to_i(16))]
-
 
 font = [
   0xF0, 0x90, 0x90, 0x90, 0xF0, # 0
@@ -33,8 +34,6 @@ font = [
   0xF0, 0x80, 0xF0, 0x80, 0x80  # F
 ]
 
-require 'ruby2d'
-set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
 
 # INSTRUCTIONS
 #
@@ -62,13 +61,24 @@ end
 def clear_screen
 end
 
+
+# MAIN
+set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
+beep = Audio.new('beep.mp3')
+
 tick = 0
 update do
   if tick % 60 == 0
     set background: 'random'
   end
 
+  beep.play() if sound_timer > 0
+
+
   tick += 1
+  sound_timer -= 1
+  delay_timer -= 1
 end
+
 show
 
