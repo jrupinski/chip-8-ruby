@@ -85,21 +85,31 @@ end
 
 
 def fetch_instruction_from_memory
-  cur_instruction = memory[program_counter..program_counter + INSTRUCTION_SIZE]
+  instruction_range = program_counter..program_counter + INSTRUCTION_SIZE
+  cur_instruction = memory[instruction_range]
   program_counter += INSTRUCTION_SIZE
-  return cur_instruction.flatten
+  full_instruction = cur_instruction.flatten
+
+  return full_instruction
 end
+
+def decode_instruction(instruction:)
 
 
 # CONFIG
 set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
 beep = Audio.new('beep.mp3')
 
+# HELPERS
+def to_hex(number)
+  format('0x%02X', number)
+end
+
 # MAIN
 tick = 0
 update do
   cur_instruction = fetch_instruction_from_memory
-  decoded_instruction = decode_the_instruction(cur_instruction)
+  decoded_instruction = decode_instruction(cur_instruction)
   execute_the_instruction(decoded_instruction)
 
   beep.play() if sound_timer > 0
