@@ -96,7 +96,31 @@ end
 
 # Decode 16 bit instruction
 def decode_instruction(instruction:)
+  nibbles = instruction.lines(chomp: true)
+  category = nibbles[0]
+  # LOOKUP FOR REGISTRY VALUES
+  # VX
+  x = nibbles[1]
+  # VY
+  y = nibbles[2]
 
+  # IMMIDEATE VALUES
+  # 4-bit number
+  n = nibbles[3]
+  # 8-bit number
+  nn = nibbles[2..3]
+  # 12-bit memory address
+  nnn = nibbles[1..3]
+
+  nibbles[1..].each do |nibble|
+    # opcode = case category
+    #          when
+    #            #do something
+    #          else
+    #            # do whatever
+    #          end
+  end
+end
 
 # CONFIG
 set viewport_width: 64, viewport_height: 32, pixel_scale: true, close_on_esc: true
