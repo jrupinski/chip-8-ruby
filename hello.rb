@@ -84,6 +84,7 @@ def clear_screen
 end
 
 
+# Return 16 bit instruction
 def fetch_instruction_from_memory
   instruction_range = program_counter..program_counter + INSTRUCTION_SIZE
   cur_instruction = memory[instruction_range]
@@ -93,6 +94,7 @@ def fetch_instruction_from_memory
   return full_instruction
 end
 
+# Decode 16 bit instruction
 def decode_instruction(instruction:)
 
 
