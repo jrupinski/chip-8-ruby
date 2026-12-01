@@ -1,3 +1,24 @@
+require "logger"
+logger = Logger.new(STDOUT)
+
+# Rom reading
+puts "One rom name only, please." if ARGV.count > 1
+rom_name = ARGV[0]
+
+
+logger.info("ROM LOADING")
+rom_file = File.open(rom_name) do |rom|
+  rom.each_line do |line|
+    p line
+  end
+end
+logger.info("ROM LOADED SUCCESFULLY!")
+
+# ROMs in chip8 modify at runtime
+# rom_file.close
+
+
+# Other stuff
 require 'ruby2d'
 BYTE = 8
 BIT = 2
