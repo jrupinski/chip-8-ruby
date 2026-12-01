@@ -3,20 +3,20 @@ BYTE = 8
 BIT = 2
 INSTRUCTION_SIZE = 2 * BYTE
 
-memory = Array.new(4096, 0)
-display = [Array.new(64, 0), Array.new(32, 0)]
+MEMORY = Array.new(4096, 0)
+DISPLAY = [Array.new(64, 0), Array.new(32, 0)]
 # program counter
-program_counter = nil
+PROGRAM_COUNTER = 0
 # index register
-i = Array.new(16, 0)
-address_stack = Array.new(16) { Array.new(2, 0) }
+INDEX_REGISTER = Array.new(16, 0)
+ADDRESS_STACK = Array.new(16) { Array.new(2, 0) }
 
 # 11111111
-delay_timer = 255
-sound_timer = 255
+DELAY_TIMER = 255
+SOUND_TIMER = 255
 
-registers_variables = Hash.new { |hash, key| hash["V#{key.to_s(16).upcase}"] = Array.new(8, 0) }
-interpreter = memory[("000".to_i(16))..("1FF".to_i(16))]
+REGISTERS_VARIABLES = Hash.new { |hash, key| hash["V#{key.to_s(16).upcase}"] = Array.new(8, 0) }
+INTERPRETER = MEMORY[("000".to_i(16))..("1FF".to_i(16))]
 
 font = [
   0xF0, 0x90, 0x90, 0x90, 0xF0, # 0
@@ -86,9 +86,9 @@ end
 
 # Return 16 bit instruction
 def fetch_instruction_from_memory
-  instruction_range = program_counter..program_counter + INSTRUCTION_SIZE
-  cur_instruction = memory[instruction_range]
-  program_counter += INSTRUCTION_SIZE
+  instruction_range = PROGRAM_COUNTER..PROGRAM_COUNTER + INSTRUCTION_SIZE
+  cur_instruction = MEMORY[instruction_range]
+  PROGRAM_COUNTER += INSTRUCTION_SIZE
   full_instruction = cur_instruction.flatten
 
   return full_instruction
