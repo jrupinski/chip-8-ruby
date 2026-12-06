@@ -1,5 +1,7 @@
 # Other stuff
+require_relative "lib/rom_io/reader"
 require 'ruby2d'
+
 BYTE = 8
 BIT = 2
 INSTRUCTION_SIZE = 2 * BYTE
@@ -133,6 +135,9 @@ def to_hex(number)
 end
 
 # MAIN
+LOGGER.fatal { "One rom only, please" } && Kernel.exit if ARGV.count != 1
+rom = RomIO::Reader.open_rom(rom: ARGV[0])
+
 tick = 0
 update do
   cur_instruction = fetch_instruction_from_memory

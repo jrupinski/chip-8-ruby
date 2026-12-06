@@ -1,16 +1,21 @@
 require "logger"
-logger = Logger.new(STDOUT)
+LOGGER = Logger.new(STDOUT)
 
-puts "One rom name only, please." if ARGV.count > 1
-rom_name = ARGV[0]
+module RomIO
+  class Reader
+    def self.open_rom(rom:)
+      LOGGER.fatal { "Error reading the ROM." } && Kernel.exit if (!rom.is_a?(String) || rom.empty?)
 
-logger.info("ROM LOADING")
-rom_file = File.open(rom_name) do |rom|
-  rom.each_line do |line|
-    p line
+      LOGGER.info("ROM LOADING")
+      rom_file = File.open(rom) do |r|
+        r.each_line do |line|
+          p line
+        end
+      end
+      LOGGER.info("ROM LOADED SUCCESFULLY!")
+      # ROMs in chip8 modify at runtime; so don't close the file
+
+      rom_file
+    end
   end
 end
-logger.info("ROM LOADED SUCCESFULLY!")
-
-# ROMs in chip8 modify at runtime; so don't close the file
-
