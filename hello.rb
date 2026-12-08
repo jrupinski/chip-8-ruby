@@ -7,21 +7,7 @@ BIT = 2
 INSTRUCTION_SIZE = 2 * BYTE
 
 MEMORY = Array.new(4096, 0)
-DISPLAY = [Array.new(64, 0), Array.new(32, 0)]
-# program counter
-PROGRAM_COUNTER = 0
-# index register
-INDEX_REGISTER = Array.new(16, 0)
-ADDRESS_STACK = Array.new(16) { Array.new(2, 0) }
-
-# 11111111
-DELAY_TIMER = 255
-SOUND_TIMER = 255
-
-REGISTERS_VARIABLES = Hash.new { |hash, key| hash["V#{key.to_s(16).upcase}"] = Array.new(8, 0) }
-INTERPRETER = MEMORY[("000".to_i(16))..("1FF".to_i(16))]
-
-font = [
+FONT = [
   0xF0, 0x90, 0x90, 0x90, 0xF0, # 0
   0x20, 0x60, 0x20, 0x20, 0x70, # 1
   0xF0, 0x10, 0xF0, 0x80, 0xF0, # 2
@@ -39,6 +25,23 @@ font = [
   0xF0, 0x80, 0xF0, 0x80, 0xF0, # E
   0xF0, 0x80, 0xF0, 0x80, 0x80  # F
 ]
+# Keep font in RAM, with usual convention - range of 050–09F
+MEMORY[0x050..0x09F] = FONT
+
+DISPLAY = [Array.new(64, 0), Array.new(32, 0)]
+# program counter
+PROGRAM_COUNTER = 0
+# index register
+INDEX_REGISTER = Array.new(16, 0)
+ADDRESS_STACK = Array.new(16) { Array.new(2, 0) }
+
+# 11111111
+DELAY_TIMER = 255
+SOUND_TIMER = 255
+
+REGISTERS_VARIABLES = Hash.new { |hash, key| hash["V#{key.to_s(16).upcase}"] = Array.new(8, 0) }
+INTERPRETER = MEMORY[("000".to_i(16))..("1FF".to_i(16))]
+
 
 # KEYPAD
 keypad = {
